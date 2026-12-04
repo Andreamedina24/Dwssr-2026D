@@ -37,6 +37,7 @@ const app = express();
 // Configurar el motor de vistas con hbs
 app.set('views', path.join(__dirname, 'views'));
 app.set('view engine', 'hbs');
+app.set('view options', { layout: 'layouts/main' });
 // Registro Helper de Vite
 registerViteHelper(hbs);
 
@@ -47,9 +48,12 @@ if (process.env.NODE_ENV !== 'production') {
   // eslint-disable-next-line import-x/no-extraneous-dependencies
   const { createServer } = await import('vite');
   const viteDevServer = await createServer({
-    server: { middlewareMode: true },
-    appType: 'custom',
-  });
+  server: {
+    middlewareMode: true,
+    hmr: false,
+  },
+  appType: 'custom',
+});
   app.use(viteDevServer.middlewares);
 }
 // ==========================================

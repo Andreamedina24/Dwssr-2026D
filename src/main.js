@@ -2,4 +2,4 @@
 import './styles/main.css';
 
 // Imprimiendo en consola
-console.warn("🎉 VITE ⚡ + EXPRESS 🚂 Working!!");
+console.warn('🎉 Estilos cargados correctamente 🎉');

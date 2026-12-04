@@ -21,7 +21,7 @@ export function viteAssets() {
   // Obtener modo de ejecución
   const isDev = process.env.NODE_ENV !== 'production';
   // Rescatando la URL del servidor de desarrollo
-  const viteDevServer = process.env.VITE_DEV_SERVER || 'http://localhost:5173';
+  const viteDevServer = process.env.VITE_DEV_SERVER || '';
 
   // Si estamos en modo desarrollo
   if (isDev) {
