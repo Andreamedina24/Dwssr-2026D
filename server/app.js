@@ -8,27 +8,51 @@ import path, { dirname } from 'node:path';
 import cookieParser from 'cookie-parser';
 // Importa modulos para manejar logs
 import morgan from 'morgan';
+// Importando biblioteca de debug
+import createDebug from 'debug'; // 👈
 // Imports para crear Dirname
 import { fileURLToPath } from 'node:url';
+// Importando el template engine Handlebars
+import hbs from 'hbs';
 
-// Importar las rutas de la aplicacion
-import usersRouter from '#routes/users.js';
-import { homeRouter, diagRouter } from '#routes/index.js'
-// Importando la funcion de configuracion de Hbs
-import configureHandlebars from './lib/handlebars.js';
+// Importar la funcion del enrutador maestro declarativo
+import addRoutes from '#routes/index.js';
+
+// Importando el registrador del helper de Vite
+import { registerViteHelper } from './lib/vite.js';
 // Importando la configuracion de winston logger
 import logger from './lib/winston.js';
 
+// Creacion del objeto Debug
+const debug = createDebug('dwssr-2026b:server'); // 👈
 // Creando la variables de rutas
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
 // Crear la aplicacion express
+debug('🔨 Creando backend');
 logger.info('🔨 Creando backend');
 const app = express();
 
 // Configurar el motor de vistas con hbs
-configureHandlebars(app);
+app.set('views', path.join(__dirname, 'views'));
+app.set('view engine', 'hbs');
+// Registro Helper de Vite
+registerViteHelper(hbs);
+
+// ==========================================
+// INTEGRACIÓN VITE COMO MIDDLEWARE
+// ==========================================
+if (process.env.NODE_ENV !== 'production') {
+  // eslint-disable-next-line import-x/no-extraneous-dependencies
+  const { createServer } = await import('vite');
+  const viteDevServer = await createServer({
+    server: { middlewareMode: true },
+    appType: 'custom',
+  });
+  app.use(viteDevServer.middlewares);
+}
+// ==========================================
 
 // Configurar middlewares de la aplicacion
 app.use(
@@ -49,17 +73,14 @@ if (process.env.NODE_ENV === 'production') {
 }
 
 // Configurar la carpeta de archivos estaticos
+debug('🔨 Creando servidor de Archivos Estáticos');
 logger.info('🔨 Creando servidor de Archivos Estáticos');
 app.use(express.static(path.join(__dirname, '..', 'public')));
 
-// Registramos las rutas de la aplicacion
+// Registramos las rutas de la aplicacion mediante el enrutador maestro
+debug('🛣️ Registrando rutas');
 logger.info('🛣️ Registrando rutas');
-app.use('/', homeRouter);
-// Se enruta solo si estamos en modo dev
-if (process.env.NODE_ENV !== 'production') {
-  app.use("/", diagRouter);
-}
-app.use('/users', usersRouter);
+addRoutes(app);
 
 // Capturamos errores 404 y los enviamos al manejador de errores
 app.use((req, res, next) => {
@@ -70,16 +91,16 @@ app.use((req, res, next) => {
 app.use((err, req, res, _next) => {
   // set locals, only providing error in development
   res.locals.message = err.message;
-   res.locals.error = req.app.get('env') === 'development' ? {
-    status: err.status || 500,
-    stack: err.stack,
-  } : {};
+  res.locals.error = req.app.get('env') === 'development'
+    ? {
+        status: err.status || 500,
+        stack: err.stack,
+      }
+    : {};
 
-  
   // render the error page
   res.status(err.status || 500);
   res.render('error');
 });
 
-// module.exports = app;
 export default app;
