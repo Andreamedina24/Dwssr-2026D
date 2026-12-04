@@ -13,7 +13,7 @@ import { fileURLToPath } from 'node:url';
 
 // Importar las rutas de la aplicacion
 import usersRouter from '#routes/users.js';
-import homeRouter from '#routes/home.js';
+import { homeRouter, diagRouter } from '#routes/index.js'
 // Importando la funcion de configuracion de Hbs
 import configureHandlebars from './lib/handlebars.js';
 // Importando la configuracion de winston logger
@@ -55,6 +55,10 @@ app.use(express.static(path.join(__dirname, '..', 'public')));
 // Registramos las rutas de la aplicacion
 logger.info('🛣️ Registrando rutas');
 app.use('/', homeRouter);
+// Se enruta solo si estamos en modo dev
+if (process.env.NODE_ENV !== 'production') {
+  app.use("/", diagRouter);
+}
 app.use('/users', usersRouter);
 
 // Capturamos errores 404 y los enviamos al manejador de errores
