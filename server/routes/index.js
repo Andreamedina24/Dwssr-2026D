@@ -2,11 +2,13 @@
 import homeRouter from '../modules/home/home.routes.js';
 import diagRouter from '../modules/diagnostics/diagnostics.routes.js';
 import usersRouter from '../modules/users/users.routes.js';
+import projectsRouter from '../modules/projects/projects.routes.js';
 
 // Estructura declarativa de rutas por dominio
 const domainRoutes = [
   { basePath: '/', router: homeRouter },
   { basePath: '/users', router: usersRouter },
+  { basePath: '/projects', router: projectsRouter, enabled: true },
   {
     basePath: '/',
     router: diagRouter,
