@@ -38,6 +38,15 @@ const app = express();
 app.set('views', path.join(__dirname, 'views'));
 app.set('view engine', 'hbs');
 app.set('view options', { layout: 'layouts/main' });
+// Configurar el motor de vistas con hbs
+app.set('views', path.join(__dirname, 'views'));
+app.set('view engine', 'hbs');
+app.set('view options', { layout: 'layouts/main' });
+// Registrar vistas parciales
+hbs.registerPartials(path.join(__dirname, 'views', 'partials'));
+// Registro Helper de Vite
+registerViteHelper(hbs);
+
 // Registro Helper de Vite
 registerViteHelper(hbs);
 
