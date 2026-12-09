@@ -11,5 +11,9 @@ const homeRouter = express.Router();
 
 // GET "/"
 homeRouter.get('/', renderHome);
+// GET "/about"
+homeRouter.get('/about', (req, res) => {
+  res.render('index', { title: 'Acerca de - IdeaBoard' });
+});
 
 export default homeRouter;

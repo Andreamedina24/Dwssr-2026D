@@ -7,16 +7,23 @@
 </head>
 
 <body>
-{{!-- Llamando a la vista parcial de la barra de navegacion --}}
-  {{> _navbar }}
+<div class="drawer">
+    <input id="mobile-drawer" type="checkbox" class="drawer-toggle" />
+  <div class="drawer-content min-h-screen">
+      <!-- Barra de navegación -->
+      {{> _navbar }}
   <!-- Contenido principal -->
-  <main class="p-8">
-    {{{body}}}
-  </main>
+      <main class="p-8">
+        {{{body}}}
+      </main>
+    </div>
 
-  <!-- Carga de script y estilos -->
-  {{!-- Cargando los scripts con el Helper --}}
-  {{{ viteAssets }}}
+    <!-- Menú lateral para móviles -->
+    {{> _mobNavbar }}
+  </div>
+
+  <!-- Carga los assets de Vite (CSS y JS) -->
+  {{{viteAssets}}}
 </body>
 
 </html>

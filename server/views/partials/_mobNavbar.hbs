@@ -1,0 +1,77 @@
+<div class="drawer-side z-40 lg:hidden">
+  <label for="mobile-drawer" aria-label="close sidebar" class="drawer-overlay"></label>
+  <ul class="menu bg-base-100 text-base-content min-h-full w-80 p-4 gap-1">
+    <!-- Inicio -->
+    <li>
+      <a href="/" class="flex items-center gap-2">
+        <!-- Icono de inicio -->
+        <img src="/assets/home.svg" alt="Home Icon" class="w-5 h-5" />
+        <span>Inicio</span>
+      </a>
+    </li>
+
+    <!-- Proyectos -->
+    <li>
+      <details open>
+        <summary class="flex items-center gap-2">
+          <img src="/assets/briefcase.svg" alt="Briefcase Icon" class="w-5 h-5" />
+          <span>Proyectos</span>
+        </summary>
+        <!-- Submenú de Proyectos -->
+        <ul>
+          <li>
+            <a href="/project" class="flex items-center gap-2">
+              <img src="/assets/list-bullet.svg" alt="List Icon" class="w-5 h-5" />
+              <span>Listas</span>
+            </a>
+          </li>
+          <li>
+            <a href="/project/add" class="flex items-center gap-2">
+              <img src="/assets/plus.svg" alt="Plus Icon" class="w-5 h-5" />
+              <span>Crear</span>
+            </a>
+          </li>
+        </ul>
+      </details>
+    </li>
+
+    <!-- Usuarios -->
+    <li>
+      <details>
+        <summary class="flex items-center gap-2">
+          <img src="/assets/users.svg" alt="Users Icon" class="w-5 h-5" />
+          <span>Usuario</span>
+        </summary>
+        <!-- Submenú de Usuario -->
+        <ul>
+          <li>
+            <a href="/user/login" class="flex items-center gap-2">
+              <img src="/assets/log-in.svg" alt="Login Icon" class="w-5 h-5" />
+              <span>Ingresar</span>
+            </a>
+          </li>
+          <li>
+            <a href="/user/logout" class="flex items-center gap-2">
+              <img src="/assets/log-out.svg" alt="Logout Icon" class="w-5 h-5" />
+              <span>Salir</span>
+            </a>
+          </li>
+          <li>
+            <a href="/user/signup" class="flex items-center gap-2">
+              <img src="/assets/user-plus.svg" alt="User Plus Icon" class="w-5 h-5" />
+              <span>Registrarse</span>
+            </a>
+          </li>
+        </ul>
+      </details>
+    </li>
+
+    <!-- Acerca de -->
+    <li>
+      <a href="/about" class="flex items-center gap-2">
+        <img src="/assets/information-circle.svg" alt="Info Icon" class="w-5 h-5" />
+        <span>Acerca de</span>
+      </a>
+    </li>
+  </ul>
+</div>
